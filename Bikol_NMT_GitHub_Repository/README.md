@@ -138,3 +138,14 @@ or credentials.
 Record the dataset version, train/validation/test split, random seed, package
 versions, GPU/CPU hardware, decoding parameters, and the date of evaluation.
 Complete the corpus documentation with the real source and permission details.
+
+## GitHub Reposotory:
+
+https://github.com/pajenagodaniella001-lang/Bikol-Translator-NMT/tree/main/Bikol_NMT_GitHub_Repository
+
+Model Adapter Release
+
+https://github.com/pajenagodaniella001-lang/Bikol-Translator-NMT/releases/tag/v2.0.0
+
+
+
