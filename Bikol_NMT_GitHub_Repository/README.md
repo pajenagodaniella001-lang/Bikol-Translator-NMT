@@ -1,99 +1,191 @@
 # English-to-Bikol Neural Machine Translation (Bato and Caramoran)
 
-A low-resource Neural Machine Translation (NMT) project for translating English
-sentences into the Bato and Caramoran varieties of Bikol.
+An academic Neural Machine Translation (NMT) project that translates English sentences into two Bikol language varieties: **Bato** and **Caramoran**. The project uses a multilingual transformer model fine-tuned through Low-Rank Adaptation (LoRA) to support translation in a low-resource language setting.
 
-## Project overview
+## 1. Project Overview
 
-This repository is based on the team's Google Colab notebook and documents the
-workflow implemented there:
+This project aims to develop an English-to-Bikol translation system using a parameter-efficient fine-tuning approach.
 
-- **Base model:** `google/mt5-small`
-- **Fine-tuning:** LoRA / PEFT
-- **Translation directions:** English → Bato and English → Caramoran
-- **API:** FastAPI (`POST /api/v1/translate`)
-- **Web interface:** HTML, CSS, and JavaScript served by FastAPI
-- **Feedback storage:** SQLite
-- **Evaluation:** BLEU, chrF++, TER, and inference latency
+**Project Information**
 
-## Repository structure
+| Component | Description |
+|---|---|
+| Base Model | `google/mt5-small` |
+| Fine-Tuning Method | LoRA / PEFT |
+| Source Language | English |
+| Target Languages | Bato and Caramoran |
+| Training Environment | Google Colab |
+| API Framework | FastAPI |
+| Web Interface | HTML, CSS, and JavaScript |
+| Feedback Database | SQLite |
+| Evaluation Metrics | BLEU, chrF++, and TER |
+| Performance Measurement | Inference latency (milliseconds) |
+
+## 2. Project Objectives
+
+The project aims to:
+
+1. Develop an English-to-Bikol translation system for Bato and Caramoran.
+2. Fine-tune the mT5-small model using LoRA for efficient model adaptation.
+3. Implement a translation API and web-based interface.
+4. Evaluate translation performance using BLEU, chrF++, and TER.
+5. Document the development process to support reproducibility.
+
+## 3. Repository Structure
+
+The repository is organized as follows:
 
 ```text
 Bikol_NMT_GitHub_Repository/
-├── README.md
-├── requirements.txt
-├── .gitignore
-├── notebooks/
-│   └── Bikol_NMT_Phase2_Phase3_Phase4.ipynb
+│
 ├── data/
 │   └── README.md
+│
+├── docs/
+│   └── REPOSITORY_NOTES.md
+│
 ├── models/
 │   └── lora_adapter/
 │       └── README.md
+│
+├── notebooks/
+│   └── Bikol_NMT_Phase2_Phase3_Phase4.ipynb
+│
 ├── scripts/
 │   └── clean_data.py
-└── docs/
-    └── REPOSITORY_NOTES.md
+│
+├── README.md
+└── requirements.txt
 ```
 
-## Google Colab notebook
+## 4. Dataset Description
 
-Open `notebooks/Bikol_NMT_Phase2_Phase3_Phase4.ipynb` in Google Colab.
-The notebook contains the team's Phase 2 training, Phase 3 API/web application,
-and Phase 4 evaluation workflow.
-
-### Expected parallel-corpus columns
-
-The source Excel/CSV dataset should contain these three columns:
+The project uses an English-Bikol parallel corpus containing three columns:
 
 | Column | Description |
 |---|---|
-| `English` | English source sentence |
-| `Bato` | Bato translation |
-| `Caramoran` | Caramoran translation |
+| `English` | Original English sentence |
+| `Bato` | Corresponding Bato translation |
+| `Caramoran` | Corresponding Caramoran translation |
 
-The notebook's cleaning workflow trims whitespace, removes incomplete aligned
-rows, and removes exact duplicate triples. Review the corpus source, collection
-method, consent/permission, and dialect validation details before publication.
+The dataset cleaning process includes:
 
-## Setup
+- Removing unnecessary whitespace.
+- Standardizing text formatting.
+- Removing incomplete translation records.
+- Removing exact duplicate entries.
+- Preserving the required language columns.
 
-Python environment and hardware requirements depend on the notebook runtime.
-The Colab notebook installs its own dependencies in separate phase-specific
-cells. For a local environment, start with:
+The cleaned dataset is used for model training, validation, and evaluation.
+
+**Note:** The original parallel dataset is not included in this repository. Users must provide an authorized copy of the dataset before running the training workflow.
+
+## 5. Technologies and Tools
+
+The project uses the following technologies:
+
+- **Python** – Main programming language.
+- **Google Colab** – Model training and experimentation environment.
+- **Hugging Face Transformers** – Loading and working with the mT5-small model.
+- **PEFT / LoRA** – Parameter-efficient model fine-tuning.
+- **PyTorch** – Deep learning framework.
+- **FastAPI** – Backend API development.
+- **SQLite** – Translation feedback storage.
+- **Pandas** – Dataset processing.
+- **SacreBLEU** – Translation evaluation metrics.
+
+## 6. Installation and Setup
+
+### Requirements
+
+- Python environment or Google Colab.
+- Access to the project repository.
+- Authorized English-Bato-Caramoran dataset.
+- Internet connection for downloading model dependencies.
+
+### Clone the repository
+
+```bash
+git clone https://github.com/pajenagodaniella001-lang/Bikol-Translator-NMT.git
+
+cd Bikol-Translator-NMT/Bikol_NMT_GitHub_Repository
+```
+
+### Create a virtual environment
+
+For Windows:
 
 ```bash
 python -m venv .venv
-# Windows:
 .venv\Scripts\activate
-# macOS/Linux:
-source .venv/bin/activate
+```
 
+For macOS or Linux:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
+### Install dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-The notebook uses Google Colab/Drive paths in some cells. Update those paths
-before running the workflow outside Colab.
+**Note:** The Google Colab notebook contains phase-specific installation cells. Follow the notebook instructions when using Google Colab.
 
-## Run the notebook
+## 7. Data Cleaning
+
+The repository includes `scripts/clean_data.py`, which prepares the parallel corpus before model training.
+
+Example command:
+
+```bash
+python scripts/clean_data.py --input data/input_dataset.xlsx --output data/cleaned_parallel_corpus.csv
+```
+
+The script checks the required columns, cleans text values, removes incomplete rows and exact duplicates, and saves the cleaned dataset as a CSV file.
+
+## 8. Model Training and Fine-Tuning
+
+The training workflow is implemented in the Google Colab notebook:
+
+`notebooks/Bikol_NMT_Phase2_Phase3_Phase4.ipynb`
+
+To run the training process:
 
 1. Open the notebook in Google Colab.
-2. Upload the authorized English-Bato-Caramoran dataset when prompted.
-3. Run Phase 2 to fine-tune and export the LoRA adapter.
-4. Run Phase 3 and provide the exported adapter ZIP when prompted.
-5. Run Phase 4 with the intended held-out test data and adapter.
-6. Save the generated evaluation and latency outputs.
+2. Upload the authorized parallel dataset.
+3. Execute the Phase 2 setup and preprocessing cells.
+4. Load the `google/mt5-small` base model.
+5. Configure and apply LoRA fine-tuning.
+6. Train the model using the training dataset.
+7. Validate the model and save the resulting adapter.
 
-Do not claim training or evaluation results unless the corresponding cells have
-completed successfully and the output files have been checked.
+The trained adapter is used by the translation application.
 
-## API
+## 9. Model Adapter
 
-The notebook defines a FastAPI application and the translation endpoint:
+The project includes a LoRA adapter release:
 
-`POST /api/v1/translate`
+[Download Bikol NMT LoRA Adapter – v2.0.0](https://github.com/pajenagodaniella001-lang/Bikol-Translator-NMT/releases/tag/v2.0.0)
 
-Example request body:
+The adapter package contains model configuration and weight files required for loading the fine-tuned model.
+
+Users should verify that the adapter is compatible with the base model and tokenizer configuration used in the notebook.
+
+## 10. Translation API and Web Application
+
+The project implements a FastAPI backend and a web-based translation interface.
+
+**API Endpoint**
+
+```http
+POST /api/v1/translate
+```
+
+**Example Request**
 
 ```json
 {
@@ -103,49 +195,87 @@ Example request body:
 }
 ```
 
-The exact response fields and runtime behavior are defined by the FastAPI code
-inside the notebook. Start the API using the server cell in Phase 3.
+The API supports the following target language codes:
 
-## Evaluation
+- `bcl_Bato`
+- `bcl_Caramoran`
 
-Phase 4 is designed to compare the baseline mT5 model and the fine-tuned
-mT5 + LoRA model using:
+The response may include:
 
-- **BLEU**
-- **chrF++**
-- **TER**
-- **Latency** (milliseconds), grouped by input token length
+- Translation status
+- Translated text
+- Confidence estimate, when available
+- Inference latency in milliseconds
 
-Include the generated evaluation matrix and latency CSV files in the repository
-only after confirming that they correspond to the final model and held-out test
-set. BLEU and chrF++ are generally interpreted as higher-is-better; TER as
-lower-is-better.
+The API and website are implemented in the Phase 3 section of the Google Colab notebook.
 
-## Model and dataset files
+## 11. Model Evaluation
 
-The uploaded LoRA adapter is included under `models/lora_adapter/`. It contains `adapter_config.json`, `adapter_model.safetensors`, tokenizer files, `training_log.csv`, and `test_metrics.csv`. The parallel-corpus source files are not included; add them only if you have permission to redistribute them:
+The Phase 4 evaluation compares the baseline mT5-small model with the fine-tuned mT5-small + LoRA model.
 
-- `data/cleaned_parallel_corpus.csv`
-- `data/cleaned_parallel_corpus.json`
-- `data/corpus_documentation.json`
+The evaluation uses:
 
-Large model files and datasets may be better distributed through an approved
-Hugging Face repository or Git LFS. Never commit access tokens, private data,
-or credentials.
+| Metric | Purpose | Interpretation |
+|---|---|---|
+| BLEU | Measures word sequence overlap | Higher is better |
+| chrF++ | Measures character-level similarity | Higher is better |
+| TER | Measures translation edit distance | Lower is better |
+| Latency | Measures translation processing time | Lower is generally better |
 
-## Reproducibility notes
+Evaluation results should be generated using the held-out test dataset and checked before being reported.
 
-Record the dataset version, train/validation/test split, random seed, package
-versions, GPU/CPU hardware, decoding parameters, and the date of evaluation.
-Complete the corpus documentation with the real source and permission details.
+## 12. Reproducibility
 
-## GitHub Reposotory:
+To reproduce the experiments, users should:
+
+1. Clone the repository.
+2. Install the required dependencies.
+3. Open the provided Google Colab notebook.
+4. Prepare the authorized parallel dataset.
+5. Run the preprocessing and training workflow.
+6. Load the exported LoRA adapter.
+7. Execute the translation API and web application.
+8. Run the evaluation using the held-out test dataset.
+
+For consistent results, document the dataset version, random seed, data split, model configuration, package versions, hardware environment, and evaluation settings.
+
+## 13. Limitations
+
+The project focuses on English-to-Bato and English-to-Caramoran translation using a limited parallel corpus. Its performance may be affected by vocabulary coverage, spelling variations, grammatical differences, and limited training examples.
+
+Automatic evaluation metrics also cannot fully measure translation naturalness and contextual accuracy. Human evaluation by fluent speakers is recommended for further assessment.
+
+## 14. Future Improvements
+
+Future development may include:
+
+- Expanding the parallel corpus.
+- Improving vocabulary and dialect coverage.
+- Conducting human translation evaluation.
+- Improving translation accuracy and consistency.
+- Supporting additional Bikol varieties.
+- Optimizing inference speed and deployment.
+
+## 15. Project Repository and Resources
+
+**GitHub Repository:**
 
 https://github.com/pajenagodaniella001-lang/Bikol-Translator-NMT/tree/main/Bikol_NMT_GitHub_Repository
 
-Model Adapter Release
+**LoRA Adapter Release:**
 
 https://github.com/pajenagodaniella001-lang/Bikol-Translator-NMT/releases/tag/v2.0.0
+---
+
+**Project:** English-to-Bikol Neural Machine Translation (Bato and Caramoran)
+
+**Base Model:** mT5-small
+
+**Fine-Tuning:** LoRA / PEFT
+
+**Development Environment:** Google Colab
+
+
 
 
 
